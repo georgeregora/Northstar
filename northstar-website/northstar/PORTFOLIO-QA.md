@@ -1,6 +1,6 @@
 # Northstar portfolio QA review
 
-Review scope: source inspection of the GitHub branch, plus owner-reported live checks. This is a fictional portfolio demo, not a production HVAC business.
+Review scope: source inspection of the GitHub branch, plus owner-reported live checks and a public check of the deployed home page. This is a fictional portfolio demo, not a production HVAC business.
 
 ## Owner-reported live checks
 - Desktop and mobile: working.
@@ -21,12 +21,17 @@ Review scope: source inspection of the GitHub branch, plus owner-reported live c
 - Local font files are included and preloaded on the home page.
 - The production build script replaces the canonical placeholder URL with Netlify's site URL during Netlify builds.
 
+## Automated checks
+- GitHub Actions run 52300407634 completed successfully on the QA branch.
+- Package installation, backend test suite, and production build all passed.
+- The run tested the project source at commit 30ed264; the later QA document commit does not change application code.
+
 ## Remaining verification limits
-- GitHub Actions test/build results must be checked after this review commit.
-- Live Netlify deployment must be checked separately; GitHub branch changes do not automatically prove the live deployment contains them.
+- The live home page is publicly accessible and clearly labels Northstar, its phone/email, sample rating, testimonials and project gallery as fictional/demo content.
+- The exact live Netlify deployment was not proven to be built from the QA branch; GitHub branch changes do not automatically prove the live deployment contains them.
 - No independent Lighthouse run, external vulnerability scan, or cross-browser/device lab test is claimed.
-- Netlify Blobs persistence, scheduled purge, and edge rate limiting require confirmation in the actual Netlify project dashboard.
+- Netlify Blobs persistence, scheduled purge, and edge rate limiting require confirmation in the actual Netlify project dashboard; owner has confirmed form submission behaviour but not the Netlify storage dashboard settings.
 - Because this is a demo, do not use real customer information. No real business should rely on this backend without operational notification, retention/privacy review, and production configuration.
 
 ## Portfolio conclusion
-The project can be presented as a fictional HVAC website demo once the automated test/build job passes and the deployed site is confirmed to match the reviewed branch. It must remain clearly labelled as a demo. This review is not a security certification or a claim of 100% defect-free software.
+The project is suitable to show as a fictional HVAC website demo based on the owner-reported device and interaction checks, source review, and passing automated test/build job. Keep it clearly labelled as a demo. This review is not a security certification or a claim of 100% defect-free software.
