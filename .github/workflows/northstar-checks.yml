@@ -1,0 +1,40 @@
+name: Northstar checks
+
+on:
+  push:
+    branches:
+      - qa/northstar-completion
+  pull_request:
+    paths:
+      - "northstar-website/northstar/**"
+      - ".github/workflows/northstar-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: northstar-website/northstar
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: northstar-website/northstar/package-lock.json
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Run backend tests
+        run: npm test
+
+      - name: Check production build
+        run: npm run build
