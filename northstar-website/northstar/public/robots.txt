@@ -1,0 +1,4 @@
+# Pages carry a noindex tag because this is a demo. Crawling stays allowed so the tag can be read.
+User-agent: *
+Allow: /
+Sitemap: https://northstar-demo.netlify.app/sitemap.xml
